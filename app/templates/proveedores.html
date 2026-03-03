@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Proveedores{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Proveedores</h1>
+  <button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#nuevoProveedor">Crear proveedor</button>
+</div>
+<div id="nuevoProveedor" class="collapse mb-4">
+  <div class="card card-body">
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="row g-3">
+        <div class="col-md-4">{{ form.nombre.label(class='form-label') }}{{ form.nombre(class='form-control') }}</div>
+        <div class="col-md-4">{{ form.cif.label(class='form-label') }}{{ form.cif(class='form-control') }}</div>
+        <div class="col-md-4">{{ form.direccion.label(class='form-label') }}{{ form.direccion(class='form-control') }}</div>
+      </div>
+      <div class="mt-3">{{ form.submit(class='btn btn-success') }}</div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead><tr><th>Nombre</th><th>CIF</th><th>Dirección</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for p in proveedores %}
+    <tr>
+      <td>{{ p.nombre }}</td><td>{{ p.cif }}</td><td>{{ p.direccion }}</td>
+      <td>
+        <a href="{{ url_for('main.proveedor_detalle', proveedor_id=p.id) }}" class="btn btn-sm btn-outline-info">Consultar</a>
+        <a href="{{ url_for('main.editar_proveedor', proveedor_id=p.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+        <form method="post" action="{{ url_for('main.eliminar_proveedor', proveedor_id=p.id) }}" class="d-inline" onsubmit="return confirm('¿Eliminar proveedor?');">
+          <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No hay proveedores creados.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
