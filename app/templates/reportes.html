@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Reportes{% endblock %}
+{% block content %}
+<h1>Reportes</h1>
+<form method="get" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Año</label>
+    <select name="year" class="form-select">
+      {% for year in year_choices %}
+      <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary">Actualizar</button></div>
+</form>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="card border-success"><div class="card-body"><small>Ingresos</small><h4 class="text-success">{{ '%.2f'|format(ingresos_total) }} €</h4></div></div></div>
+  <div class="col-md-3"><div class="card border-danger"><div class="card-body"><small>Gastos</small><h4 class="text-danger">{{ '%.2f'|format(gastos_total) }} €</h4></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><small>IVA repercutido</small><h4>{{ '%.2f'|format(iva_repercutido) }} €</h4></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><small>IVA soportado</small><h4>{{ '%.2f'|format(iva_soportado) }} €</h4></div></div></div>
+</div>
+<div class="alert alert-secondary"><strong>Retenciones acumuladas:</strong> {{ '%.2f'|format(retenciones_total) }} €</div>
+
+<table class="table table-bordered">
+  <thead><tr><th>Trimestre</th><th class="text-success">Ingresos</th><th class="text-danger">Gastos</th><th>IVA repercutido</th><th>IVA soportado</th><th>Retenciones</th></tr></thead>
+  <tbody>
+    {% for q in [1,2,3,4] %}
+      <tr>
+        <td>T{{ q }}</td>
+        <td class="text-success">{{ '%.2f'|format(by_quarter[q]['ingresos']) }} €</td>
+        <td class="text-danger">{{ '%.2f'|format(by_quarter[q]['gastos']) }} €</td>
+        <td>{{ '%.2f'|format(by_quarter[q]['iva_rep']) }} €</td>
+        <td>{{ '%.2f'|format(by_quarter[q]['iva_sop']) }} €</td>
+        <td>{{ '%.2f'|format(by_quarter[q]['retenciones']) }} €</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

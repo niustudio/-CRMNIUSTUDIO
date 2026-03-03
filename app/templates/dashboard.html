@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard / Noticias</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h6>Clientes</h6><h3>{{ total_clientes }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h6>Proveedores</h6><h3>{{ total_proveedores }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h6>Facturas</h6><h3>{{ total_facturas }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card shadow-sm"><div class="card-body"><h6>Balance</h6><h3>{{ '%.2f'|format(ingresos-gastos) }} €</h3></div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h5>Noticias y recordatorios</h5>
+      <ul>
+      {% for noticia in noticias %}<li>{{ noticia }}</li>{% endfor %}
+      </ul>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h5>Últimas facturas</h5>
+      <table class="table table-sm">
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Total</th></tr></thead>
+        <tbody>
+        {% for f in ultimas_facturas %}
+          <tr><td>{{ f.fecha }}</td><td>{{ f.tipo }}</td><td>{{ f.concepto }}</td><td>{{ '%.2f'|format(f.total) }} €</td></tr>
+        {% else %}
+          <tr><td colspan="4">Sin facturas.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

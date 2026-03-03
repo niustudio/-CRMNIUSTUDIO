@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Factura #{{ factura.id }}</h1>
+<ul class="list-group">
+  <li class="list-group-item"><strong>Fecha:</strong> {{ factura.fecha }}</li>
+  <li class="list-group-item"><strong>Tipo:</strong> {{ factura.tipo }}</li>
+  <li class="list-group-item"><strong>Entidad:</strong> {{ factura.cliente.nombre if factura.cliente else factura.proveedor.nombre }}</li>
+  <li class="list-group-item"><strong>Concepto:</strong> {{ factura.concepto }}</li>
+  <li class="list-group-item"><strong>Subtotal:</strong> {{ '%.2f'|format(factura.subtotal) }} €</li>
+  <li class="list-group-item"><strong>IVA:</strong> {{ '%.2f'|format(factura.iva) }} €</li>
+  <li class="list-group-item"><strong>Retención:</strong> {{ '%.2f'|format(factura.retencion) }} €</li>
+  <li class="list-group-item"><strong>Total:</strong> {{ '%.2f'|format(factura.total) }} €</li>
+</ul>
+{% endblock %}
